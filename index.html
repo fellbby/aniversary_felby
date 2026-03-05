@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy 2nd Anniversary ❤️</title>
+<link rel="stylesheet" href="assets/css/buccin.css">
+</head>
+
+<body>
+
+<h1 class="main-title">Happy 2 Years Anniversary 💕</h1>
+
+<!-- 🎵 MUSIC PLAYER -->
+<div class="music-player">
+<button onclick="toggleMusic()" id="musicBtn">▶ Play Music</button>
+
+<audio id="bgMusic" loop>
+<source src="assets/music/WhatsApp Audio 2026-03-05 at 14.15.29.mp4" type="audio/mpeg">
+</audio>
+</div>
+
+
+<!-- 💌 SURAT -->
+<section id="surat">
+<div class="envelope" onclick="this.classList.toggle('open')">
+<div class="flap"></div>
+
+<div class="letter">
+<div class="letter-content">
+<p>
+Hai kamu yang paling spesial 💕<br><br>
+
+Selamat anniversary kita yang ke-2 tahun ya sayang ❤️<br><br>
+
+Terima kasih sudah bertahan sejauh ini.
+Kamu bikin hidup aku lebih berwarna dan lebih berarti ✨<br><br>
+
+Aku berdoa semoga hubungan kita selalu diberi kebahagiaan,
+kesehatan, kesabaran, dan rezeki yang cukup.
+Semoga Tuhan selalu menjaga kamu 🙏❤️<br><br>
+
+Sayang, aku berharap kita bisa terus berjalan bersama sejauh apa pun perjalanan hidup ini.
+Aku berdoa semoga kita bisa sukses, bahagia, dan menata masa depan kita berdua.
+Mungkin nanti akan ada banyak masalah yang datang,
+tapi aku ingin kita tetap kuat dan saling bertahan.
+Karena bagiku, melewati semuanya bersamamu adalah hal paling berharga 💞
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 🎮 GAMES -->
+<section id="games">
+
+<h2 class="title">🎉 Anniversary Games 2 Tahun 🎉</h2>
+
+<div class="game-container">
+
+<div class="game-card big-card">
+
+<div class="character">🐰💖</div>
+
+<h3>Anniversary Quiz</h3>
+
+<p id="question">Klik mulai untuk main 💕</p>
+
+<div id="answers"></div>
+
+<button onclick="startQuiz()">Mulai Quiz</button>
+
+<p class="result" id="quizScore"></p>
+
+</div>
+
+<div class="game-card">
+
+<div class="character">💞🐱</div>
+
+<h3>Love Meter</h3>
+
+<p>Cek level cinta kita sekarang</p>
+
+<button onclick="loveMeter()">Cek Cinta ❤️</button>
+
+<p class="result" id="loveResult"></p>
+
+</div>
+
+</div>
+
+<div class="hearts">💖 💕 💗 💓 💞 💘 💝</div>
+
+<!-- KODE -->
+<div id="kode-section">
+
+<p>Masukkan kode untuk kejutan:</p>
+
+<input type="text" id="kodeInput" placeholder="Masukkan kode..." />
+
+<button onclick="cekKode()">Submit</button>
+
+</div>
+
+</section>
+
+
+<!-- 🌻 HALAMAN KEJUTAN -->
+<div id="bunga-page">
+
+<h1>Selamat Hari Aniv ke-2 Tahun Sayangg ❤️</h1>
+
+<div id="garden"></div>
+<div id="loveRain"></div>
+
+</div>
+
+
+<!-- ❌ HALAMAN TEGAAA -->
+<div id="tega-page">
+
+<h1>TEGAAA 😭</h1>
+
+<p>Kamu lupa kode ultah kita...</p>
+
+<button onclick="kembali()">Kembali</button>
+
+</div>
+
+
+<script>
+
+/* QUIZ */
+
+const quizData=[
+{question:"Siapa yang duluan suka?",answers:["Aku 😎","Kamu 🥰","Sama-sama 💕"],correct:2},
+{question:"Moment paling berkesan selama 2 tahun?",answers:["First chat","First jalan bareng","Semua moment ❤️"],correct:2},
+{question:"Kalau lagi marah siapa yang ngalah?",answers:["Aku","Kamu","Bergantian 🤭"],correct:2},
+{question:"Harapan untuk tahun ke-3?",answers:["Lebih dewasa","Lebih romantis","Menuju masa depan 💍"],correct:2},
+{question:"Seberapa besar cinta kita?",answers:["100%","1000%","Infinite ♾️💖"],correct:2}
+];
+
+let currentQuestion=0;
+
+function startQuiz(){
+currentQuestion=0;
+showQuestion();
+}
+
+function showQuestion(){
+
+if(currentQuestion>=quizData.length){
+document.getElementById("question").innerHTML="Quiz Selesai 🎉";
+document.getElementById("answers").innerHTML="";
+document.getElementById("quizScore").innerHTML="Yey kamu sudah menjawab semua pertanyaan 💕<br>Aku makin sayang kamu ❤️";
+return;
+}
+
+let q=quizData[currentQuestion];
+document.getElementById("question").innerHTML=q.question;
+
+let html="";
+q.answers.forEach((a,i)=>{
+html+=`<button onclick="selectAnswer(${i})">${a}</button>`;
+});
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+function selectAnswer(){
+currentQuestion++;
+showQuestion();
+}
+
+
+/* LOVE METER */
+
+function loveMeter(){
+
+let love="∞";
+
+document.getElementById("loveResult").innerHTML="Cinta kita "+love+" ♾️❤️ cinta kita akan selama lamanya syaangg 🥰🥰🥰";
+
+}
+
+
+/* SISTEM KODE */
+
+let salah=0;
+
+function cekKode(){
+
+const kode=document.getElementById("kodeInput").value;
+
+if(kode==="1419"){
+
+document.body.querySelectorAll('body > *:not(#bunga-page)').forEach(el=>el.style.display='none');
+
+document.getElementById("bunga-page").style.display="block";
+
+createGarden();
+createLoveRain();
+
+}else{
+
+salah++;
+
+if(salah==1){
+
+alert("Kode salah 😅 kodenya itu ultah aku dna kamu ayok coba sekali lagi , kalau masih salah tega si");
+
+}else{
+
+document.body.querySelectorAll('body > *').forEach(el=>el.style.display='none');
+
+document.getElementById("tega-page").style.display="block";
+
+}
+
+}
+
+}
+
+
+/* KEMBALI */
+
+function kembali(){
+
+salah=0;
+
+document.body.querySelectorAll('body > *').forEach(el=>el.style.display='block');
+
+document.getElementById("tega-page").style.display="none";
+document.getElementById("bunga-page").style.display="none";
+
+}
+
+
+/* FLOWERS */
+
+function createGarden(){
+
+const garden=document.getElementById("garden");
+
+for(let i=0;i<16;i++){
+
+const flower=document.createElement("div");
+
+if(Math.random()>0.5){
+flower.className="flower";
+}else{
+flower.className="sunflower";
+}
+
+flower.style.left=Math.random()*95+"vw";
+flower.style.animationDelay=(i*0.4)+"s";
+
+garden.appendChild(flower);
+
+}
+
+}
+
+
+/* LOVE RAIN */
+
+function createLoveRain(){
+
+const container=document.getElementById("loveRain");
+
+for(let i=0;i<30;i++){
+
+const heart=document.createElement("div");
+
+heart.className="love";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDelay=Math.random()*5+"s";
+
+container.appendChild(heart);
+
+}
+
+}
+
+
+/* 🎵 MUSIC CONTROL */
+
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+function toggleMusic(){
+
+if(music.paused){
+
+music.play();
+musicBtn.innerHTML="⏸ Pause Music";
+
+}else{
+
+music.pause();
+musicBtn.innerHTML="▶ Play Music";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
